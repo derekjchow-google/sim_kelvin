@@ -17,6 +17,9 @@
 
 # This rule creates the static library (kelvin_cosim_lib.a) that the
 # UVM Makefile will link against.
+
+load("//:cc_static_lib.bzl", "cc_static_library")
+
 cc_library(
     name = "kelvin_cosim_lib",
     srcs = [
@@ -26,6 +29,17 @@ cc_library(
         "kelvin_cosim_dpi.h",
         "@svdpi_h_file//file",
     ],
-    linkstatic = 1,
+    deps = [
+        # TODO: stop having transitive dependancy. Include absl check and absl log.
+        "@com_google_mpact-riscv//riscv:riscv_top",
+        "@com_google_mpact-riscv//riscv:riscv32g_vec_decoder",
+    ],
     visibility = ["//visibility:public"],
+)
+
+cc_static_library(
+    name = "kelvin_cosim_lib_static",
+    deps = [
+        ":kelvin_cosim_lib",
+    ],
 )
